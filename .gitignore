@@ -28,3 +28,6 @@ SIRAS-3D-kit*/
 
 # Marca de que as dependencias da venv ja foram instaladas (run.py).
 .requisitos-instalados
+
+# Arquivo de bloqueio do Office enquanto um documento esta aberto
+~$*

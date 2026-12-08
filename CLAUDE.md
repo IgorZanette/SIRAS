@@ -20,8 +20,9 @@ CQFS-RS/SC, 11ª edição, 2016. Escopo: 61 culturas e grupos de culturas (ver `
 Isso inclui doses de N, P2O5 e K2O; necessidade de calcário; pH de referência; limites de classes de
 interpretação; faixas de expectativa de rendimento; qualquer número agronômico.
 
-Esses valores são transcritos manualmente pelo autor a partir do PDF do Manual. São dados de
-pesquisa de um TCC — inventá-los é fabricação de dados.
+Esses valores vêm do PDF do Manual. A transcrição pode ter auxílio de IA, mas só como cópia
+literal do que está na página, e cada valor é conferido manualmente pelo autor contra a
+publicação antes de valer. São dados de pesquisa de um TCC — inventá-los é fabricação de dados.
 
 Se um valor faltar: use `null` ou `"PREENCHER"`, avise explicitamente que o campo depende do Manual,
 e **não** proponha um valor "provável" ou "típico", nem em comentário, nem como exemplo.
@@ -36,7 +37,8 @@ pare — não corrija.
 
 | Você (Claude) faz | O autor faz |
 |---|---|
-| Estrutura de código, arquitetura, refatoração | Transcrever tabelas do Manual para JSON |
+| Estrutura de código, arquitetura, refatoração | Conferir e aprovar a transcrição das tabelas para JSON |
+| Transcrição inicial das tabelas, só quando pedida | |
 | Motor de inferência, rotas Flask, templates | Definir os valores de referência dos testes |
 | JSON Schema e validadores | Conferir a base de conhecimento contra o Manual |
 | Estrutura dos testes, documentação | Decidir escopo e critérios agronômicos |

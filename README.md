@@ -121,10 +121,22 @@ artigo.
 
 ## Ferramentas de desenvolvimento
 
-A implementação do código utiliza assistência de IA (Claude Code). Os **dados agronômicos** —
-todas as tabelas do Manual e os valores de referência dos casos de teste — foram transcritos e
-conferidos manualmente pelo autor a partir da publicação original, conforme registrado em
-[`siras/docs/especificacao/mapa-do-manual.md`](siras/docs/especificacao/mapa-do-manual.md).
+O trabalho utilizou ferramentas de IA generativa como apoio, sob orientação e revisão do autor,
+entre abril e dezembro de 2026:
+
+- **Claude** (Opus 5.5 e Fable 5.2, Anthropic), via Claude Code: arquitetura, implementação do
+  código e das bancadas de teste e validação, transcrição inicial das tabelas do Manual para
+  JSON, figuras do artigo (conector do Figma) e revisão do texto;
+- **GPT 6 Astra** (OpenAI): elementos visuais da interface (logotipos, cena 3D de solos,
+  alternativas de design);
+- **Gemini** (3.1 Pro, Google): apoio à busca de referências bibliográficas.
+
+Os **dados agronômicos** tiveram transcrição inicial assistida e foram **conferidos manualmente
+pelo autor**, tabela a tabela, contra a publicação original, conforme registrado em
+[`siras/docs/especificacao/mapa-do-manual.md`](siras/docs/especificacao/mapa-do-manual.md). Os
+**valores de referência** dos casos de teste (oráculo) e os gabaritos de conformidade foram
+calculados à mão pelo autor, sem IA. A declaração formal, nos termos da IN nº 03/2026/PROACAD/UPF,
+está em [`trabalho_de_conclusao/declaracao_ia/`](trabalho_de_conclusao/declaracao_ia/).
 
 ## Aviso
 

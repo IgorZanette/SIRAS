@@ -1,0 +1,71 @@
+% Declaração de uso de Inteligência Artificial -- modelo do Anexo da
+% Instrução Normativa nº 03/2026/PROACAD/UPF. Assinatura digital via gov.br.
+\documentclass[11pt,a4paper]{article}
+\usepackage[brazilian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+\textbf{UNIVERSIDADE DE PASSO FUNDO}\\
+Instituto de Tecnologia --- Curso de Ciência da Computação\\[1.2em]
+\textbf{DECLARAÇÃO DE USO DE INTELIGÊNCIA ARTIFICIAL}
+\end{center}
+
+\vspace{0.5em}
+
+Eu, \textbf{Igor Zanette}, autor do Trabalho de Conclusão de Curso \textit{SIRAS: Sistema Especialista Baseado em Regras para Recomendação de Calagem e Adubação e Estimativa de Aptidão Edáfica a partir da Análise de Solo}, orientado pelo Prof. Dr. Rafael Rieder, declaro, para os devidos fins, que este trabalho utilizou ferramentas de Inteligência Artificial nas seguintes condições:
+
+\textbf{1. Ferramentas utilizadas}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item Claude (modelos Opus 5.5 e Fable 5.2, Anthropic), por meio do Claude Code e do conector com o Figma;
+  \item GPT 6 Astra (OpenAI);
+  \item Gemini (modelo 3.1 Pro, Google).
+\end{itemize}
+As ferramentas foram utilizadas entre abril e dezembro de 2026.
+
+\textbf{2. Finalidade do uso}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textit{Claude}: apoio à compreensão do domínio e à estruturação da arquitetura do sistema; implementação do código-fonte e das bancadas de teste e de validação; transcrição inicial das tabelas do Manual de Calagem e Adubação para os Estados do RS e de SC (CQFS-RS/SC, 2016) para arquivos JSON, posteriormente conferidas manualmente pelo autor, tabela a tabela, contra a publicação original; montagem das figuras ilustrativas do artigo; revisão e estruturação do texto.
+  \item \textit{GPT 6 Astra}: criação de elementos visuais da interface, como logotipos, a representação tridimensional animada de perfis de solo e alternativas de design.
+  \item \textit{Gemini}: apoio à busca de referências bibliográficas, todas consultadas e verificadas pelo autor nas fontes originais.
+\end{itemize}
+
+\textbf{3. Etapas da atividade acadêmica em que a IA foi empregada}
+
+Desenvolvimento do sistema (arquitetura, implementação e testes automatizados); construção da base de conhecimento (transcrição inicial das tabelas); elaboração das figuras do artigo; levantamento bibliográfico; revisão final do texto do artigo.
+
+Não foram realizadas com IA, e permaneceram sob responsabilidade exclusiva do autor: a definição do escopo e dos critérios agronômicos; a elaboração do Caderno de Critérios de Aptidão Edáfica; o cálculo manual dos valores de referência (oráculo) e dos gabaritos de conformidade utilizados na validação; a condução da avaliação com usuários; e a interpretação dos resultados.
+
+\textbf{4. Prompts relevantes}
+
+O uso ocorreu de forma iterativa, em sessões de trabalho ao longo de nove meses, sem que um prompt isolado tenha gerado conteúdo incorporado sem revisão. As instruções permanentes fornecidas à ferramenta de desenvolvimento estão registradas no arquivo \texttt{CLAUDE.md} do repositório do projeto (\url{https://github.com/IgorZanette/SIRAS}). A principal delas determina:
+
+\begin{quote}\small
+``Nunca preencha, infira, estime, complete ou `corrija' valores numéricos das tabelas do Manual. [\ldots] São dados de pesquisa de um TCC --- inventá-los é fabricação de dados. [\ldots] O mesmo vale para o campo \texttt{referencia} dos arquivos em \texttt{siras/testes/casos/}: é o oráculo da validação e é calculado à mão pelo autor.''
+\end{quote}
+
+Declaro que todo o conteúdo gerado com auxílio de IA foi criticamente revisado, validado e, quando necessário, substancialmente reformulado por mim, e que assumo integral responsabilidade pela originalidade, veracidade e integridade científica do trabalho apresentado.
+
+Declaro, ainda, ter conhecimento de que a omissão ou a falsificação desta declaração configura infração e poderá ser equiparada à má conduta científica, nos termos do Código de Ética, do Regimento Geral da Universidade de Passo Fundo e da Portaria CNPq nº 2.664/2026.
+
+\vspace{1em}
+\begin{flushright}
+Passo Fundo, \rule{1.2cm}{0.4pt} de dezembro de 2026.
+\end{flushright}
+
+\vspace{2.5em}
+\begin{center}
+\rule{9cm}{0.4pt}\\
+Igor Zanette\\
+\small (assinado digitalmente via gov.br)
+\end{center}
+
+\end{document}

@@ -5,7 +5,7 @@ Universidade de Passo Fundo · 2026
 
 **Autor:** Igor Zanette · **Orientador:** Prof. Rafael Rieder
 
-> 📄 **[Ler o artigo final (PDF)](trabalho_de_conclusao/artigo_final_siras_REVISADO.pdf)** ·
+> 📄 **[Ler o artigo final (PDF)](trabalho_de_conclusao/artigo_final_siras.pdf)** ·
 > 🎞️ [Apresentação da defesa (PowerPoint)](trabalho_de_conclusao/apresentacao_siras.pptx)
 
 ---

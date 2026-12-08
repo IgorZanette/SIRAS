@@ -1,18 +1,11 @@
+
 \section{Resultados e Discussão}\label{sec:resultados}
 
-Esta seção apresenta, para cada dimensão avaliada, o resultado obtido e a sua interpretação: a
-concordância das recomendações, os defeitos que a validação revelou, a conformidade da aptidão
-edáfica e sua sensibilidade às decisões do autor, a avaliação de usabilidade, a comparação com uma
-ferramenta existente e as limitações.
+Esta seção apresenta, para cada dimensão avaliada, os resultados obtidos e sua interpretação: a concordância das recomendações, os defeitos revelados pela validação, a conformidade da aptidão edáfica e sua sensibilidade às decisões do autor, a avaliação de usabilidade, as percepções informais dos usuários sobre as recomendações, a comparação com uma ferramenta existente, o potencial de expansão e as limitações.
 
 \subsection{Concordância das recomendações}\label{sec:res_concordancia}
 
-Os 25 casos de validação foram concordantes, com taxa de 100\% e intervalo de confiança de 95\%
-de [86,7\%; 100,0\%] (\autoref{tab:concordancia}). A taxa supera os 80\% fixados na hipótese, que
-foi aceita, e o limite inferior do intervalo também os supera. O dado mais importante, porém, não é a taxa, e
-sim o intervalo: com os 15 casos que o conjunto tinha até 10/10/2026, a taxa já era de 100\%,
-mas o intervalo era de [79,6\%; 100,0\%], com o limite inferior abaixo da meta. O problema não
-era de acerto, e sim de tamanho de amostra, e foi resolvido com dez casos novos.
+Os 25 casos de validação apresentaram concordância integral com os valores calculados manualmente, com taxa de 100\% e intervalo de confiança de 95\% de [86,7\%; 100,0\%]. Tanto a taxa quanto o limite inferior do intervalo superam os 80\% estabelecidos na hipótese, que foi aceita para o conjunto avaliado. Além da taxa de concordância, o intervalo é importante para interpretar a incerteza da estimativa.
 
 \begin{table}[htb]
 \centering
@@ -35,53 +28,23 @@ Tubérculos     &  1 &  1 & [20,7\%; 100\%] \\
 \end{tabular}
 \end{table}
 
-Dois pontos limitam a leitura desse resultado. Primeiro, o conjunto ficou abaixo dos 40 casos
-previstos na proposta: cada caso exige o cálculo à mão de todas as saídas, com memória
-registrada, e os casos foram escolhidos por lacuna de cobertura, e não por quantidade. Os
-intervalos por grupo, largos, mostram o que isso custa: a evidência é forte para o conjunto e
-para os grãos, e fraca para os grupos com um a quatro casos. Segundo, sistema e oráculo partem do
-mesmo Manual. A concordância atesta que a transcrição e a implementação reproduzem os critérios
-publicados, e não que esses critérios sejam agronomicamente adequados a uma área específica.
+Primeiro, o conjunto de 25 casos é limitado, considerando que cada caso exige o cálculo manual de todas as saídas, com memória registrada. Além disso, a seleção priorizou a cobertura de diferentes grupos e situações, resultando em uma distribuição desigual entre os grupos de culturas. Os intervalos por grupo, mais amplos nos grupos com poucos casos, evidenciam a limitação da amostra para análises desagregadas. Além disso, como os casos foram selecionados por cobertura, e não por amostragem probabilística, os intervalos devem ser interpretados com cautela quanto à generalização dos resultados. Segundo, o sistema e o oráculo utilizam o MCA/RS-SC como referência. A concordância atesta que a transcrição e a implementação reproduzem os critérios publicados, mas não demonstra que esses critérios sejam agronomicamente adequados a uma área específica.
 
-O Anexo~1 do Manual oferece uma verificação que não depende do autor: ele publica a análise de
-quatro glebas e as classes de P e K resultantes para alho, milho, trigo e eucalipto. O motor do
-SIRAS reproduziu as 32 classificações publicadas, sem divergência, e a tabela SMP transcrita
-reproduziu as três doses de calcário que o texto do anexo calcula.
+O Anexo~1 do MCA/RS-SC oferece uma verificação que não depende do autor: ele publica a análise de quatro glebas e as classes de P e K resultantes para alho, milho, trigo e eucalipto. O motor do SIRAS reproduziu as 32 classificações publicadas, sem divergência, e a tabela SMP transcrita reproduziu as três doses de calcário calculadas no anexo.
 
 \subsection{Defeitos revelados pela validação}\label{sec:res_defeitos}
 
-Os dez casos acrescentados para estreitar o intervalo cobriram grupos e situações que o conjunto
-inicial não exercitava --- dos 15 casos originais, onze eram só de calagem e um só passava
-pelo algoritmo de adubação dos grãos. Dois deles divergiram do sistema, e nos dois a falha era do
-sistema, não do caso. Na adubação nitrogenada, o adicional de N por rendimento esperado estava
-transcrito na base para todas as culturas a que se aplica, mas nenhuma linha de código o lia: a
-dose de N não variava com a expectativa de rendimento, enquanto a de P e K variava. Na classe
-\emph{muito alto} de P e K, no segundo cultivo, o sistema aplicava a dose de manutenção onde o
-Manual indica a de reposição, porque o texto transcrito juntava as duas numa mesma frase.
+A análise dos 25 casos de validação revelou divergências em duas situações relacionadas a etapas específicas do processamento. Uma delas envolveu a adubação nitrogenada, na qual o adicional de N por rendimento esperado estava registrado na base de conhecimento para todas as culturas às quais se aplica, mas não era utilizado pelo código. Assim, a dose de N não variava conforme a expectativa de rendimento, ao contrário das doses de P e K. A outra divergência ocorreu na classe \emph{muito alto} de P e K, no segundo cultivo, em que o sistema aplicava a dose de manutenção em vez da dose de reposição indicada pelo MCA/RS-SC, pois o texto transcrito reunia as duas orientações em uma mesma frase.
 
-Os dois defeitos estavam no sistema desde a implementação e haviam passado por mais de cinco mil
-testes automatizados sem que nenhum falhasse, porque nenhum teste combinava as entradas que os
-revelam. É o resultado mais instrutivo da validação: uma taxa de 100\% sobre um conjunto
-concentrado no caminho mais exercitado não media o que parecia medir. O valor do oráculo
-calculado à mão está em que ele é escrito a partir do Manual, e não do código, e por isso pode
-discordar do código.
+Os dois defeitos estavam presentes desde a implementação e não foram detectados pelos mais de cinco mil testes automatizados, pois nenhum deles combinava as entradas necessárias para revelar essas falhas. Esse resultado evidencia uma limitação importante dos testes realizados: a cobertura numérica, isoladamente, não assegurou que as principais combinações de regras estivessem sendo exercitadas. A validação com um oráculo calculado manualmente, a partir do MCA/RS-SC e independentemente do código, permitiu identificar divergências que os testes automatizados não haviam revelado.
+
+Os dois defeitos foram corrigidos na implementação, e os casos afetados foram reexecutados, passando a apresentar concordância com os respectivos gabaritos.
 
 \subsection{Conformidade da aptidão edáfica}\label{sec:res_aptidao}
 
-A implementação reproduziu o CCAE nos 88 casos com classe definida, tanto na classe quanto no
-fator determinante, e os quatro casos de dado ausente resultaram, como especificado, no estado
-indeterminado. O resultado atesta a correção e a rastreabilidade da implementação, e não a
-adequação agronômica dos critérios, que não foram validados por especialistas independentes nem em
-campo.
+A implementação reproduziu o CCAE nos 88 casos com classe definida, tanto na classe quanto no fator determinante, e os quatro casos de dado ausente resultaram, como especificado, no estado indeterminado. O resultado atesta a conformidade da implementação com os critérios especificados, mas não a adequação agronômica desses critérios, que não foram validados por especialistas independentes nem em campo.
 
-Para medir quanto a classe depende das decisões do autor, o conjunto foi executado em quatro
-configurações (\autoref{tab:sensibilidade}). A regra de rebaixamento por acúmulo, a decisão de
-maior fragilidade do caderno, é também a de maior efeito: ativada, mudaria 12 dos 88 casos, quase
-todos de \emph{restrita} para \emph{inapta sem correção prévia}, e dobraria essa última classe.
-Todas as mudanças ocorreriam no cenário atual, nunca no potencial, porque após a correção restam
-apenas os fatores permanentes. Esse efeito justifica mantê-la desativada no resultado oficial.
-Os fatores permanentes pesam pouco: retirar a textura, ou a textura e a CTC, muda dois e cinco
-casos, todos de \emph{apta com restrições} para \emph{apta}.
+Para medir quanto a classe depende das decisões do autor, o conjunto foi executado em quatro configurações (\autoref{tab:sensibilidade}). A regra de rebaixamento por acúmulo, uma das decisões de maior incerteza do caderno, também apresentou o maior efeito: quando ativada, alteraria 12 dos 88 casos, quase todos de \emph{restrita} para \emph{inapta sem correção prévia}, dobrando o número de casos nessa última classe. Todas as mudanças ocorreriam no cenário atual, pois, após a correção, restam apenas os fatores permanentes. Como a regra não dispõe de respaldo suficiente para sua adoção, foi mantida desativada na configuração oficial. Os fatores permanentes apresentaram efeito mais limitado: retirar apenas a textura alteraria dois casos, e retirar também a CTC, cinco, todos de \emph{apta com restrições} para \emph{apta}.
 
 \begin{table}[htb]
 \centering
@@ -103,29 +66,13 @@ Sem CTC e textura (F5 e F7)    & 34 & 25 & 18 & 11 &  5 \\
 \raggedright\scriptsize A: apta; AR: apta com restrições; R: restrita; I: inapta sem correção prévia.
 \end{table}
 
-A comparação entre cenários é a parte da aptidão que integra os dois módulos do sistema. No caso
-da Gleba~4 com milho (\autoref{fig:aptidao}), a área é \emph{restrita} hoje, limitada pelo
-potássio, e passa a \emph{apta} após a correção recomendada pelo próprio SIRAS, quando a única
-limitação remanescente é a CTC, que não se corrige com insumos. O laudo deixa assim de dizer
-apenas quanto aplicar e passa a dizer o que a aplicação muda.
+A comparação entre cenários é a parte da aptidão que integra os dois módulos do sistema. No caso da Gleba~4 com milho (\autoref{fig:aptidao}), a área é \emph{restrita} no cenário atual, tendo o potássio como fator limitante, e passa a \emph{apta} após a correção recomendada pelo próprio SIRAS. Nesse cenário, a única limitação remanescente é a CTC, que não pode ser corrigida com insumos. Assim, o laudo não se limita a apresentar as doses recomendadas, mas também indica como a correção altera a aptidão edáfica estimada.
 
 \subsection{Avaliação de usabilidade}\label{sec:res_usabilidade}
-Participaram oito pessoas: cinco técnicos agrícolas, dois estudantes de agronomia e um
-engenheiro agrônomo. Quatro têm mais de dez anos de trabalho com análise de solo ou recomendação
-de adubação; os demais se distribuem entre seis e dez anos (um), dois a cinco anos (um), menos de
-dois anos (um) e ainda sem atuação profissional (um). Hoje, cinco fazem a recomendação à mão, com
-o Manual, quatro usam o sistema do laboratório, dois um programa de cooperativa ou revenda e um
-uma planilha própria --- a pergunta admitia mais de uma resposta. Todos se declararam
-confortáveis (quatro) ou muito confortáveis (quatro) com ferramentas digitais, nenhum conhecia o
-SIRAS antes do teste e um deles (P7) já tinha usado o FertFácil.
 
-Os oito concluíram sozinhos o cenário fechado do segundo roteiro, sem intervenção do pesquisador.
-No questionário, das 80 avaliações possíveis (oito participantes, dez heurísticas), 79 receberam
-nota; em uma o participante indicou não ter passado pela situação. Foram 73 notas 0 (\emph{não é
-problema}) e seis notas 1 (\emph{problema estético}); nenhuma heurística recebeu nota 2 ou maior
-(\autoref{tab:heuristicas}). As seis notas 1 vieram de três participantes, e quatro delas de um só
-(P5). A mediana foi 0 em todas as heurísticas, e a ordenação por gravidade que o protocolo previa
-não se aplica: as diferenças entre heurísticas são de uma nota, de um participante.
+Participaram oito pessoas: cinco técnicos agrícolas, dois estudantes de agronomia e um engenheiro agrônomo. Quatro tinham mais de dez anos de trabalho com análise de solo ou recomendação de adubação; os demais se distribuíam entre seis e dez anos (um), dois a cinco anos (um), menos de dois anos (um) e ainda sem atuação profissional (um). Quanto aos procedimentos de recomendação, cinco participantes relataram realizá-la manualmente, com base no MCA/RS-SC, quatro utilizavam o sistema do laboratório, dois recorriam a programas de cooperativas ou revendas e um utilizava planilha própria. A pergunta permitia múltiplas respostas. Todos se declararam confortáveis (quatro) ou muito confortáveis (quatro) com ferramentas digitais, nenhum conhecia o SIRAS antes do teste e um deles (P7) já tinha usado o FertFácil.
+
+Os oito concluíram sozinhos o cenário fechado do segundo roteiro, sem intervenção do pesquisador. No questionário, das 80 avaliações possíveis (oito participantes, dez heurísticas), 79 receberam nota; em uma, o participante indicou não ter passado pela situação. Foram 73 notas 0 (\emph{não é problema}) e seis notas 1 (\emph{problema estético}); nenhuma heurística recebeu nota 2 ou maior (\autoref{tab:heuristicas}). As seis notas 1 vieram de três participantes, e quatro delas de um só (P5). A mediana foi zero em todas as heurísticas. Como as seis avaliações com nota 1 se concentraram em apenas três participantes, sem diferenças expressivas entre as heurísticas, não foi possível estabelecer uma ordenação consistente por gravidade.
 
 \begin{table}[htb]
 \centering
@@ -156,43 +103,23 @@ H10 & Ajuda e documentação                   & 7 & 1 & -- \\
 recebeu nota 2, 3 ou 4. N.O.: o participante indicou não ter passado pela situação.
 \end{table}
 
-Os relatos em texto são mais informativos que as notas. Dois descrevem a mesma falha, de
-prevenção e recuperação de erro no formulário: P5 observou que a tecla Enter gera o laudo mesmo
-com dados incompletos e sugeriu uma confirmação; P7 relatou que, ao deixar de informar um campo,
-recebeu apenas uma mensagem de erro, sem indicação do que faltava, e pediu que os campos
-pendentes fossem destacados. Os dois pontos foram corrigidos depois da coleta, fora da versão
-avaliada: a tecla Enter passou a levar ao campo seguinte, as recusas passaram a nomear o campo e o
-próximo passo, e o campo com valor inválido passou a vir destacado. P2 relatou ter conseguido
-informar um só tipo de adubo da revenda, embora o formulário aceite até três fórmulas. Dois
-participantes apontaram o contexto de uso: P1 lembrou que o teste não reproduz o dia a dia, com
-internet lenta, e P5 pediu um aplicativo que funcione sem conexão, porque nem sempre há acesso ao
-computador do escritório. Os dois usaram a versão publicada na web; a versão local já dispensa a
-internet, mas depende de um computador.
+Os relatos em texto são mais informativos que as notas. Dois descrevem a mesma falha de prevenção e recuperação de erro no formulário: P5 observou que a tecla Enter gera o laudo mesmo com dados incompletos e sugeriu uma confirmação; P7 relatou que, ao deixar de informar um campo, recebeu apenas uma mensagem de erro, sem indicação do que faltava, e pediu que os campos pendentes fossem destacados. Os dois pontos foram corrigidos depois da coleta, fora da versão avaliada: a tecla Enter passou a levar ao campo seguinte, as mensagens de erro passaram a identificar o campo e indicar o próximo passo, e o campo com valor inválido passou a ser destacado. P2 relatou ter conseguido informar apenas um tipo de adubo da revenda, embora o formulário aceite até três fórmulas. Dois participantes apontaram o contexto de uso: P1 lembrou que o teste não reproduz o dia a dia, com internet lenta, e P5 pediu um aplicativo que funcione sem conexão, porque nem sempre há acesso ao computador do escritório. Os dois utilizaram a versão publicada na web; a versão local já dispensa a internet, mas depende de um computador.
 
-Nas perguntas abertas, os oito disseram que usariam a ferramenta no trabalho, com justificativas
-centradas em tempo e precisão: P1 estimou ``ter o laudo completo em menos de 10 min'', e P4
-destacou que ela evita erros e usa linguagem agronômica de fácil entendimento. O participante que
-já conhecia o FertFácil destacou justamente o que o diferencia: ``as informações de onde saiu os
-números achei muito bom'' (P7). Sobre a recomendação gerada, sete responderam afirmativamente à
-pergunta --- se ela é confiável, clara e útil e se a recomendariam ao produtor como está ---, e P4
-citou a adaptação às fórmulas disponíveis nas revendas da região; P1 respondeu que os valores podem
-ser usados na recomendação, mas que os conferiria à mão. Seis responderam que não falta nada para a
-sua rotina; as duas exceções são as já citadas: o aplicativo sem conexão (P5) e o destaque dos
-campos pendentes (P7).
+Nas perguntas abertas, os oito disseram que usariam a ferramenta no trabalho, com justificativas centradas em tempo e precisão: P1 estimou ``ter o laudo completo em menos de 10 min'', e P4 destacou que ela evita erros e utiliza linguagem agronômica de fácil entendimento. O participante que já conhecia o FertFácil destacou justamente o que diferencia o SIRAS: ``as informações de onde saiu os números achei muito bom'' (P7). Sobre a recomendação gerada, sete responderam afirmativamente à pergunta, que reunia os aspectos de confiabilidade, clareza e utilidade da recomendação e sua indicação ao produtor na forma apresentada. P4 citou a adaptação às fórmulas disponíveis nas revendas da região; P1 respondeu que os valores poderiam ser utilizados na recomendação, mas que os conferiria manualmente. Seis responderam que não faltava nada para sua rotina; as duas exceções foram as já citadas: o aplicativo sem conexão (P5) e o destaque dos campos pendentes (P7).
 
-As notas devem ser lidas como um teto, e não como prova de ausência de problemas. A amostra é
-pequena e por conveniência, o questionário foi respondido logo após uma sessão acompanhada pelo
-pesquisador, e esses fatores favorecem avaliações positivas. O que o teste sustenta é mais
-modesto e mais útil: participantes do público-alvo, do estudante que ainda não atua na área ao
-técnico com mais de dez anos de prática, concluíram sozinhos um cenário de recomendação completo e não encontraram obstáculo que
-julgassem mais que estético; e os relatos localizaram um ponto concreto a melhorar, a
-sinalização de dados faltantes no formulário.
+As avaliações positivas devem ser interpretadas com cautela, e não como evidência da ausência de problemas. A amostra foi pequena e selecionada por conveniência, e o questionário foi respondido logo após uma sessão acompanhada pelo pesquisador. Essas condições podem ter favorecido avaliações positivas. Os resultados indicam que os participantes do público-alvo, desde estudantes sem atuação profissional até técnicos com mais de dez anos de experiência, conseguiram concluir individualmente um cenário completo de recomendação e não identificaram problemas de usabilidade com gravidade superior à estética. Os relatos também permitiram identificar aspectos concretos para melhoria, especialmente a sinalização de dados faltantes no formulário.
+
+\subsection{Percepções informais sobre as recomendações}\label{sec:res_percepcoes}
+
+O questionário avaliou a interface; a adequação das recomendações, do ponto de vista de quem as utiliza, apareceu em relatos espontâneos. Parte deles foi feita durante as sessões, sobretudo na etapa de uso livre, e parte em conversas posteriores com o pesquisador, fora de qualquer instrumento estruturado. Por isso, esses relatos são apresentados como percepções informais, sem quantificação, e não como resultado de avaliação.
+
+A maioria dos participantes atuava profissionalmente com recomendação de calagem e adubação e utilizou no SIRAS análises reais que já havia resolvido manualmente em sua rotina. Ao comparar as saídas do sistema com os próprios cálculos, esses participantes relataram concordância. Esse confronto funciona como uma validação externa, ainda que não controlada: os valores de referência não foram produzidos pelo autor, mas por profissionais da assistência técnica, a partir do mesmo MCA/RS-SC. Como os cálculos dos participantes não foram coletados nem conferidos, essa concordância não pode ser medida e não integra a hipótese do trabalho.
+
+Os dois usuários que já utilizavam o FertFácil, P7 e o participante do teste piloto, profissional da Embrapa não incluído na amostra, relataram não confiar plenamente em suas recomendações e discordar delas com frequência. Durante os testes com o SIRAS, essa desconfiança não foi relatada, o que pode estar associado à apresentação da regra e da tabela que fundamentam cada valor, aspecto destacado por P7. Outros participantes comentaram que precisavam recorrer a diferentes aplicativos no celular para compor um laudo completo, enquanto o SIRAS reúne interpretação, calagem, adubação, formulação e aptidão em um único documento. Essas percepções indicam a rastreabilidade como o atributo mais valorizado pelos usuários, mas provêm de poucos relatos, de uma amostra de conveniência e sem registro sistemático.
 
 \subsection{Comparação com ferramenta existente}\label{sec:res_comparacao}
-O SIRAS foi posicionado frente ao FertFácil \citep{FertFacil2026}, ferramenta de
-recomendação de calagem e adubação amplamente difundida no RS e adotada pela Emater/RS. A
-\autoref{tab:fertfacil} resume a comparação funcional, feita a partir da documentação pública e de
-um laudo de exemplo do FertFácil.
+
+O SIRAS foi posicionado frente ao FertFácil \citep{FertFacil2026}, ferramenta de recomendação de calagem e adubação difundida no RS e adotada pela Emater/RS. A \autoref{tab:fertfacil} resume a comparação funcional, realizada a partir da documentação pública e de um laudo de exemplo do FertFácil.
 
 \begin{table}[htb]
 \centering
@@ -203,48 +130,37 @@ um laudo de exemplo do FertFácil.
 \toprule
  & \textbf{FertFácil} & \textbf{SIRAS} \\
 \midrule
-Base técnica & Manuais RS/SC (2016) e PR (2019) & Manual RS/SC (2016) \\
+Base técnica & MCA/RS-SC (2016) e Manual PR (2019) & MCA/RS-SC (2016) \\
 Escopo & todas as culturas dos dois manuais & 61 culturas e grupos \\
 Calagem e adubação & sim & sim \\
 Indicação do adubo & uma fórmula, com dose e complemento & fórmula ideal, catálogo e mistura de simples \\
-Aptidão edáfica & não & atual e potencial \\
-Origem de cada valor & não exibida & regra e tabela do Manual \\
-Laudo & sintético, imprimível & essencial e anexo explicativo, imprimível \\
+Aptidão edáfica & não identificada & atual e potencial \\
+Origem de cada valor & não identificada & regra e tabela do manual \\
+Laudo & sintético, imprimível & principal e anexo explicativo, imprimível \\
 Execução & on-line & na web ou local, sem internet \\
 Maturidade & lançado em 2015 & protótipo acadêmico \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-As duas ferramentas convergem no núcleo --- recomendar calagem e adubação pelo Manual RS/SC --- e
-divergem no que entregam em torno dele. O FertFácil cobre mais: dois manuais completos, e não um
-recorte de 61 culturas, além de um módulo que compara os resultados de 11 manuais oficiais do
-Brasil, do Paraguai e dos EUA. É também uma
-ferramenta madura, lançada em 2015 \citep{MaisSoja2026}. O SIRAS acrescenta três coisas que
-o FertFácil não oferece: a estimativa de aptidão edáfica, com o efeito da correção sobre ela; a
-indicação da origem de cada número do laudo; e um laudo que, além da recomendação, explica a
-interpretação de cada atributo e o caminho até cada dose. O FertFácil entrega a receita; o SIRAS
-entrega a receita com a justificativa. As diferenças de escopo e de maturidade são esperadas entre
-um produto consolidado e um trabalho de conclusão de curso, e a integração entre recomendação e
-aptidão, ausente nas ferramentas analisadas, é a contribuição que este trabalho se propôs a fazer.
+As duas ferramentas convergem no núcleo da recomendação de calagem e adubação com base no MCA/RS-SC, mas apresentam diferenças nas funcionalidades complementares. O FertFácil possui maior abrangência, contemplando os dois manuais completos, além de um módulo que compara resultados de 11 manuais oficiais do Brasil, do Paraguai e dos Estados Unidos. Também apresenta maior maturidade, tendo sido lançado em 2015 \citep{MaisSoja2026}. Na documentação consultada, não foram identificadas no FertFácil três funcionalidades presentes no SIRAS: a estimativa de aptidão edáfica nos cenários atual e potencial; a indicação da origem de cada valor apresentado no laudo; e a apresentação da interpretação dos atributos e das regras utilizadas para calcular as doses. Assim, enquanto o FertFácil apresenta as recomendações, o SIRAS também explicita os critérios que fundamentam os resultados. A integração entre recomendação e estimativa de aptidão edáfica constitui, portanto, a principal contribuição funcional proposta neste trabalho.
 
-A proposta previa também submeter um subconjunto dos casos de validação ao FertFácil e comparar as
-saídas. Essa comparação, assim como uma comparação de usabilidade entre as duas ferramentas, não
-foi realizada, porque o acesso ao sistema, que exige cadastro, não pôde ser obtido no período da
-avaliação. A perda é limitada: as duas ferramentas implementam o mesmo Manual,
-e a correção numérica do SIRAS já foi medida contra o oráculo calculado à mão. A comparação
-numérica permanece como trabalho futuro, útil sobretudo para localizar pontos de leitura
-divergente do Manual entre as duas implementações.
+Quanto à fidelidade ao MCA/RS-SC, o SIRAS dispõe de evidências verificáveis: a concordância integral com o oráculo nos 25 casos, a reprodução das 32 classificações e das três doses de calcário do Anexo~1 e a indicação, no próprio laudo, da tabela e da página que fundamentam cada valor. Este estudo não identificou inconsistências nas recomendações do FertFácil. As dúvidas relatadas pelos dois usuários do FertFácil (\autoref{sec:res_percepcoes}) referem-se à confiança na ferramenta, e não a um defeito verificado. Uma explicação compatível com esses relatos é que, sem a origem de cada valor, o usuário que discorda de uma recomendação não tem como localizar a causa da diferença, seja ela uma interpretação distinta do Manual, um dado de entrada ou um erro de cálculo próprio. No SIRAS, a mesma divergência pode ser rastreada até a regra aplicada.
+
+A comparação com o FertFácil ficou restrita à análise funcional, baseada na documentação pública e em um laudo de exemplo. Não foram realizadas comparações numéricas das recomendações nem avaliações comparativas de usabilidade, pois não foi possível obter acesso ao sistema, que exige cadastro. Embora ambas as ferramentas utilizem o MCA/RS-SC como referência, a ausência da comparação numérica impede verificar eventuais diferenças de interpretação e implementação entre os sistemas. Essa análise poderá ser realizada em trabalhos futuros.
+
+\subsection{Potencial de expansão}\label{sec:res_expansao}
+
+A arquitetura do SIRAS foi organizada para que o conhecimento agronômico resida nos dados, e não no código. As tabelas do MCA/RS-SC estão nos arquivos JSON, cada um com seu esquema; os critérios de calagem, inclusive o disparo, o pH alvo e o fator de dose de cada grupo, são parâmetros lidos da base; e a fonte citada na trilha de inferência é a registrada em cada arquivo. O motor implementa procedimentos genéricos, como consultar uma tabela por classe, aplicar um critério de grupo ou compor fatores de limitação, sem conhecer as culturas ou os valores específicos.
+
+Essa separação define o esforço de expansão. Incluir uma cultura que siga a estrutura de um grupo existente requer apenas novas entradas na base. Incorporar o manual de outro estado, com vistas a uma abrangência nacional, requer transcrever suas tabelas, criar os esquemas correspondentes e registrar as fontes, e a trilha de inferência passaria a citar o novo manual sem alteração no motor. A implementação só precisaria ser estendida quando o manual adotar um procedimento sem correspondente no sistema. A calagem pela elevação da saturação por bases, por exemplo, já está implementada para a erva-mate e poderia ser parametrizada com o valor alvo de cada manual, enquanto um extrator de fósforo diferente do Mehlich-1 exigiria apenas novas tabelas de interpretação. Os 5.535 testes automatizados e o JSON Schema reduzem o risco dessas extensões, pois uma alteração que quebre o comportamento existente ou viole a estrutura dos dados é detectada antes do uso. A expansão não foi realizada neste trabalho, e cada novo manual exigiria a mesma transcrição conferida e a mesma validação com oráculo aplicadas ao MCA/RS-SC.
 
 \subsection{Limitações}\label{sec:res_limitacoes}
 
-A aptidão é exclusivamente edáfica: não considera relevo, clima, drenagem nem erosão, e seus
-critérios, embora ancorados no Manual e no sistema oficial, foram definidos pelo autor e não
-foram validados por especialistas independentes nem em campo. O oráculo das recomendações deriva
-do mesmo Manual que o sistema implementa, o que limita a validação à fidelidade aos critérios
-publicados. O conjunto de casos é menor que o previsto e desigual entre os grupos. A avaliação de
-usabilidade usa amostra pequena e por conveniência, com sessões acompanhadas pelo pesquisador; as
-notas de severidade exprimem percepção dos usuários, não gravidade técnica, e a pergunta sobre a
-recomendação reuniu o juízo sobre a ferramenta e o juízo sobre a recomendação agronômica. Por
-fim, o SIRAS é ferramenta de apoio à decisão e não substitui a responsabilidade técnica de
-profissional habilitado.
+A estimativa de aptidão é exclusivamente edáfica e não considera fatores como relevo, clima, drenagem e erosão. Além disso, seus critérios foram definidos pelo autor, com base no MCA/RS-SC e em elementos do sistema oficial de avaliação da aptidão agrícola. A aprovação do CCAE pelo orientador verificou a coerência das decisões, mas, por ser interna ao trabalho, não substitui a validação por especialistas independentes em ciência do solo nem as avaliações em campo, que não foram realizadas. A análise de conformidade realizada verificou a correspondência entre a implementação e os critérios especificados, não sua adequação agronômica.
+
+A validação das recomendações também apresenta limitações. O oráculo foi calculado manualmente com base no MCA/RS-SC utilizado na implementação do SIRAS e pelo mesmo autor que conferiu a transcrição. Assim, uma interpretação equivocada do Manual poderia se repetir no sistema e no oráculo sem ser detectada; apenas a etapa de interpretação de P e K foi confrontada com uma referência externa, o Anexo~1. Portanto, a concordância observada demonstra a fidelidade do sistema aos critérios publicados, na interpretação do autor, mas não constitui uma validação independente da adequação agronômica das recomendações. A concordância relatada informalmente pelos participantes (\autoref{sec:res_percepcoes}) aponta na mesma direção, mas não foi medida. Além disso, o conjunto de 25 casos foi selecionado para contemplar diferentes grupos e situações, mas apresentou distribuição desigual entre as culturas. Essas características limitam a generalização dos resultados, especialmente nas análises por grupo.
+
+A avaliação de usabilidade contou com oito participantes recrutados por conveniência, e as sessões foram acompanhadas pelo pesquisador. As avaliações foram realizadas imediatamente após o uso do sistema e podem ter sido influenciadas pelo contexto da sessão. Além disso, as notas de severidade representam a percepção dos participantes, não uma avaliação técnica independente dos problemas de usabilidade. A pergunta sobre a recomendação gerada também reuniu aspectos distintos, como confiabilidade, clareza, utilidade e intenção de recomendação ao produtor, não permitindo analisar separadamente essas dimensões.
+
+Por fim, a comparação com o FertFácil ficou restrita à análise funcional baseada na documentação pública e em um laudo de exemplo, sem comparação numérica das recomendações ou avaliação comparativa de usabilidade. O SIRAS também permanece como protótipo acadêmico, com escopo de culturas mais restrito que o da ferramenta comparada. Assim, deve ser compreendido como instrumento de apoio à decisão, sem substituir a interpretação dos resultados de análise de solo e a responsabilidade técnica de profissional habilitado.

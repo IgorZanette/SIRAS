@@ -368,21 +368,21 @@
 {\vspace*{\dimexpr 11pt-\baselineskip\relax}%
 	\noindent\fontsize{9pt}{11pt}\selectfont\textbf{Palavras-Chave}: \ignorespaces}%
 {\par}
-
+   
 \if@twocolumn
   \NewEnviron{frontmatter}
   {\twocolumn[%
       \BODY%
       \vspace*{\dimexpr 16pt-3pt-1em\relax}
       {\noindent\color{jcolour}\rule{\hsize}{3pt}}\par
-      \vspace*{\dimexpr 23pt-1em\relax}]%
+      \vspace*{\dimexpr 20pt-1em\relax}]%
   }
 \else
   \NewEnviron{frontmatter}{%
       \BODY%
       \vspace*{\dimexpr 16pt-3pt-1em\relax}
       {\noindent\color{jcolour}\rule{\hsize+4pc+6.64pt}{3pt}}\par
-      \vspace*{\dimexpr 23pt-1em\relax}%
+      \vspace*{\dimexpr 20pt-1em\relax}%
   }
 \fi
 

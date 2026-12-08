@@ -1,37 +1,11 @@
 \section{Conclusão}\label{sec:conclusao}
 
-Este trabalho teve por objetivo desenvolver e avaliar o SIRAS, um sistema especialista baseado em
-regras que interpreta a análise de solo, recomenda calagem e adubação para 61 culturas e grupos de
-culturas segundo o Manual de Calagem e Adubação do RS e de SC e estima a aptidão edáfica da área.
-O objetivo foi alcançado: as recomendações concordaram com o oráculo calculado à mão em todos os
-25 casos de validação, com limite inferior do intervalo de confiança acima da meta de 80\%, o que
-levou à aceitação da hipótese; a implementação da aptidão reproduziu a especificação congelada em
-todos os 92 casos de conformidade; e o motor reproduziu as 32 classificações de fósforo e potássio
-que o próprio Manual publica no Anexo~1.
-Na avaliação de usabilidade, os oito participantes do público-alvo concluíram sozinhos um
-cenário de recomendação, nenhum apontou problema além do estético, e todos disseram que usariam a
-ferramenta no trabalho.
+Este trabalho desenvolveu e avaliou preliminarmente o SIRAS, um sistema especialista baseado em regras que interpreta análises de solo, recomenda calagem e adubação para 61 culturas e grupos de culturas conforme o MCA/RS-SC e estima a aptidão edáfica das áreas avaliadas. A hipótese foi aceita: após a correção dos dois defeitos revelados pela validação, as recomendações concordaram integralmente com o oráculo, e o módulo de aptidão reproduziu a especificação em todos os casos de conformidade. Na avaliação de usabilidade, usuários do público-alvo concluíram sozinhos um cenário completo de recomendação e manifestaram intenção de utilizar a ferramenta.
 
-A principal contribuição é a integração, a partir de uma única análise de solo, de duas
-perspectivas que as ferramentas disponíveis tratam em separado: a recomendação de correção e
-adubação e a avaliação de aptidão, apresentada antes e depois da correção, de modo que o laudo
-mostra não só quanto aplicar, mas o que a aplicação muda. A ela soma-se a rastreabilidade: cada
-número do laudo indica a regra e a tabela do Manual que o produziram. A validação mostrou ainda
-por que um oráculo independente importa: os casos acrescentados por lacuna de cobertura revelaram
-dois defeitos que haviam passado por milhares de testes automatizados.
+A principal contribuição é a integração, a partir de uma mesma análise de solo, da recomendação de calagem e adubação com a estimativa da aptidão edáfica nos cenários atual e potencial, o que relaciona as intervenções recomendadas à alteração esperada na aptidão da área. Soma-se a ela a rastreabilidade: o laudo identifica a regra e a tabela do MCA/RS-SC por trás de cada valor, atributo que os usuários destacaram como diferencial. Do ponto de vista computacional, a separação entre a base de conhecimento parametrizada e o motor de inferência, verificada por esquemas, somas de controle e testes automatizados, torna a inclusão de novas culturas e de manuais de outras regiões principalmente uma tarefa de transcrição de dados.
 
-As limitações mais relevantes são quatro. A aptidão é exclusivamente edáfica, e seus critérios,
-definidos pelo autor a partir do Manual e do sistema oficial de avaliação de aptidão, não foram
-validados por especialistas independentes nem em campo. O oráculo das recomendações deriva do
-mesmo Manual que o sistema implementa, o que limita a validação à fidelidade aos critérios
-publicados. O conjunto de casos é menor que o previsto e desigual entre os grupos de culturas. E
-a avaliação de usabilidade, com amostra pequena e por conveniência, indica ausência de obstáculos
-graves, mas não permite generalizar a satisfação observada.
+Os resultados demonstram fidelidade aos critérios publicados, e não sua adequação agronômica, e os critérios de aptidão ainda carecem de validação independente. Como trabalhos futuros, destacam-se a validação desses critérios por especialistas e em campo; a ampliação do conjunto de validação com análises reais e recomendações elaboradas por profissionais habilitados; a comparação numérica e de usabilidade com ferramentas existentes, como o FertFácil; uma aplicação móvel que funcione sem conexão com a internet, conforme demanda dos usuários; e a incorporação de manuais de outras regiões.
 
-Como trabalhos futuros, destacam-se: a validação dos critérios de aptidão por um painel de
-agrônomos e por dados de campo; a ampliação do conjunto de casos, sobretudo nos grupos com menos
-casos, incluindo laudos reais com recomendação de profissional habilitado; a comparação sistemática
-com ferramentas em uso, como o FertFácil, em resultados e em usabilidade; um aplicativo que
-funcione sem conexão, pedido por participante da avaliação; e a inclusão de culturas hoje fora do
-escopo e de manuais de outras regiões, que a separação entre base de conhecimento e motor de
-inferência facilita.
+\section*{Declaração sobre uso de Inteligência Artificial}
+
+Declaro que ferramentas de Inteligência Artificial Generativa foram utilizadas neste trabalho como apoio, sob orientação, revisão e validação contínuas do autor, entre abril e dezembro de 2026, nas seguintes etapas. O Claude (modelos Opus~5.5 e Fable~5.2, Anthropic), por meio do Claude Code, foi utilizado no apoio à compreensão do domínio e à estruturação da arquitetura do sistema, na implementação do código e das bancadas de teste e de validação, na transcrição inicial das tabelas do MCA/RS-SC para JSON, posteriormente conferidas manualmente pelo autor contra a publicação original, na montagem das figuras ilustrativas do artigo, por meio do conector com o Figma, e na revisão e estruturação do texto. O GPT~6 Astra (OpenAI) foi utilizado na criação de elementos visuais da interface, como logotipos, a representação tridimensional animada de perfis de solo e alternativas de design. O Gemini (modelo 3.1 Pro, Google) foi utilizado como apoio à busca de referências bibliográficas, todas consultadas e verificadas pelo autor nas fontes originais. A definição do escopo e dos critérios agronômicos, a elaboração dos critérios de aptidão edáfica, o cálculo manual dos valores de referência e dos gabaritos de conformidade, a condução da avaliação com usuários e a interpretação dos resultados foram realizados pelo autor. Todo o conteúdo gerado foi revisado criticamente e validado pelo autor, que assume integral responsabilidade pela originalidade e veracidade do texto final, em conformidade com a Portaria CNPq nº~2.664/2026 e com a Instrução Normativa nº~03/2026/PROACAD/UPF.

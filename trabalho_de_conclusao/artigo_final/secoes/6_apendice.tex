@@ -1,59 +1,60 @@
-% Apêndice: figuras complementares. Não contam no limite de 10 a 15 páginas do corpo.
+% Apêndice: figuras complementares.
 \appendix
-\section{Figuras complementares}\label{sec:apendice_figuras}
+\section{Figuras Complementares}\label{sec:apendice_figuras}
 
-As figuras deste apêndice detalham partes do sistema resumidas na \autoref{sec:siras}.
+As figuras deste apêndice complementam a descrição do SIRAS apresentada na \autoref{sec:siras}, detalhando sua arquitetura, os principais processos de recomendação e a interação com o usuário.
 
 \begin{figure}[!htbp]
 \centering
 \figura{F2-arquitetura}{\columnwidth}
-\caption{Camadas do SIRAS e dependências entre os pacotes. Nenhuma camada abaixo da interface
-depende do Flask.}
+\caption{Camadas do SIRAS e dependências entre os pacotes. As camadas inferiores à interface não dependem do Flask.}
 \label{fig:arquitetura}
 \end{figure}
 
 \begin{figure*}[!tbp]
 \centering
 \figura{F6-interpretacao}{\textwidth}
-\caption{Interpretação de fósforo pela classe de teor de argila e de potássio pela CTC a pH
-7,0, para o grupo de exigência das culturas de grãos (Manual 2016, Tab. 6.4 e 6.9). O ponto
-marca a Gleba~4 do Anexo~1.}
+\caption{Interpretação dos teores de fósforo (P), conforme a classe de teor de argila, e de potássio (K), conforme a CTC a pH 7,0, para o grupo de exigência das culturas de grãos (MCA/RS-SC, Tabelas 6.4 e 6.9). O ponto indica a Gleba~4 do Anexo~1.}
 \label{fig:interpretacao}
 \end{figure*}
 
 \begin{figure*}[!tbp]
 \centering
 \figura{F7-adubacao}{\textwidth}
-\caption{Os dois caminhos da adubação: o algoritmo dos grãos e a dose por classe dos demais
-grupos, parametrizada pelas variáveis de cada um.}
+\caption{Caminhos de cálculo da adubação: algoritmo específico para grãos e determinação das doses por classe para os demais grupos de culturas, conforme suas variáveis de parametrização.}
 \label{fig:adubacao}
 \end{figure*}
 
 \begin{figure*}[!tbp]
 \centering
 \figura{F8-formulacao}{\textwidth}
-\caption{Os três caminhos da formulação do adubo e a escolha da dose pelos pontos de quebra,
-ilustrados com a saída do motor para a Gleba~4.}
+\caption{Caminhos de formulação do adubo e determinação da dose com base nos pontos de quebra, ilustrados pela saída do motor para a Gleba~4.}
 \label{fig:formulacao}
 \end{figure*}
 
-\begin{figure}[!htbp]
+\begin{figure*}[!t]
 \centering
-\figura{F10-trilha}{\columnwidth}
-\caption{Anatomia de um passo da trilha de inferência e sua apresentação no laudo.}
-\label{fig:trilha}
-\end{figure}
 
-\begin{figure*}[!tbp]
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \figura{F10-trilha}{\columnwidth}
+    \captionof{figure}{Estrutura de um passo da trilha de inferência e sua apresentação no laudo.}
+    \label{fig:trilha}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \figura{F14-usabilidade}{\columnwidth}
+    \captionof{figure}{Etapas da sessão de avaliação de usabilidade.}
+    \label{fig:sessao}
+\end{minipage}
+
+\end{figure*}
+
+\begin{figure*}[!b]
 \centering
 \figura{F12-fluxo-de-uso}{\textwidth}
-\caption{Fluxo de uso do SIRAS na perspectiva do usuário.}
+\caption{Etapas de utilização do SIRAS na perspectiva do usuário.}
 \label{fig:fluxo}
 \end{figure*}
 
-\begin{figure}[!htbp]
-\centering
-\figura{F14-usabilidade}{\columnwidth}
-\caption{Desenho da sessão de avaliação de usabilidade.}
-\label{fig:sessao}
-\end{figure}

@@ -2,9 +2,6 @@
 % Artigo final de Trabalho de Conclusão de Curso             %
 % Curso de Ciência da Computação -- Universidade de Passo Fundo
 % Autor: Igor Zanette -- Orientador: Prof. Rafael Rieder     %
-%                                                            %
-% Classe CC-EC_TF-TC (modelo oficial do curso).              %
-% Corpo do texto: 10 a 15 páginas, sem contar apêndices.     %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \documentclass[alpha-refs,brazilian]{CC-EC_TF-TC}
@@ -21,17 +18,9 @@
 \usepackage{multirow}
 \usepackage{nicefrac}
 
-%%% As figuras moram DENTRO da pasta do artigo (figuras/), para que ela suba inteira e
-%%% compile sozinha num editor on-line (TeXPage, Overleaf). Feitas no Figma, em PDF vetorial.
+%%% As figuras moram DENTRO da pasta do artigo (figuras/)
 \graphicspath{{figuras/}}
 
-%%% Parâmetros de posicionamento das figuras. Com os padrões do LaTeX, uma figura de
-%%% largura total mais alta que 70% da página (a do escopo) não cabia no alto de uma página
-%%% de texto nem podia ir para uma página só de figuras, porque as opções eram [htb]: ficava
-%%% presa até o fim do documento e, como as figuras saem em ordem de número, prendia todas as
-%%% seguintes atrás dela. Na compilação de 08/11/2026 todas as figuras do corpo saíam depois
-%%% das referências. Estes valores deixam as figuras ocuparem mais da página e irem para uma
-%%% página própria quando preciso; a classe do curso fica intacta.
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\bottomfraction}{0.8}
 \renewcommand{\textfraction}{0.07}
@@ -43,9 +32,7 @@
 \setcounter{totalnumber}{4}
 \setcounter{dbltopnumber}{2}
 
-%%% Figura ainda não exportada: em vez de quebrar a compilação, desenha um quadro com o
-%%% nome do arquivo esperado. Assim o texto pode ser revisado antes das figuras existirem.
-%%% Aceita PDF (preferido, vetorial) ou PNG.
+
 \newcommand{\figura}[2]{%
   \IfFileExists{figuras/#1.pdf}%
     {\includegraphics[width=#2]{#1.pdf}}%
@@ -65,12 +52,10 @@
   reco-men-dação inter-pre-tação Embra-pa fer-tili-dade adu-bação cala-gem
   rastre-abi-li-dade}
 
-%%% Título provisório -- trocar aqui e no \titulores abaixo
-\title{SIRAS: sistema especialista baseado em regras para recomendação de calagem e
-adubação e estimativa de aptidão edáfica a partir da análise de solo}
+%%% Título provisório -- 
+\title{SIRAS: Sistema Especialista Baseado em Regras para Recomendação de Calagem e Adubação e Estimativa de Aptidão Edáfica a partir da Análise~de~Solo}
 
-\titleother{SIRAS: a rule-based expert system for liming and fertilization recommendation
-and edaphic suitability estimation from soil analysis}
+\titleother{SIRAS: A Rule-Based Expert System for Liming and Fertilization Recommendations and Soil Suitability Assessment from Soil Analysis}
 
 \author[1]{Igor Zanette}
 \author[1]{Rafael Rieder}

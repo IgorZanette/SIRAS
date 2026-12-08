@@ -1,100 +1,41 @@
+
 \section{Revisão de Literatura}\label{sec:revisao}
 
-Esta seção reúne o necessário para compreender a solução: como a análise de solo é
-interpretada, como o Manual de Calagem e Adubação transforma a interpretação em recomendação,
-como se avalia a aptidão das terras e o que caracteriza um sistema especialista baseado em
-regras. Ao final, posiciona-se o trabalho frente às ferramentas existentes.
+Esta seção apresenta os fundamentos da interpretação de análises de solo, dos critérios de recomendação de calagem e adubação, da avaliação da aptidão das terras e dos sistemas especialistas baseados em regras. Ao final, são discutidas ferramentas relacionadas à proposta deste trabalho.
 
 \subsection{Análise de solo e sua interpretação}\label{sec:rev_analise}
 
-A análise de solo é o principal instrumento de diagnóstico da fertilidade. Nela se determinam
-o pH em água, que condiciona a disponibilidade da maioria dos nutrientes; os teores de fósforo
-(P) e potássio (K) disponíveis; os teores trocáveis de cálcio (Ca), magnésio (Mg) e alumínio
-(Al), este associado à toxidez em solos ácidos; a CTC, que expressa a capacidade do solo de
-reter cátions; a saturação por bases (V\%); o teor de matéria orgânica (MO), relacionado ao
-suprimento de nitrogênio; e o teor de argila, principal atributo físico considerado na
-recomendação \citep{Donagema2011, ManualCalagem2016}.
+A análise de solo é o principal instrumento de diagnóstico da fertilidade. Entre os atributos avaliados estão o pH em água, que influencia a disponibilidade de nutrientes; os teores de fósforo (P) e potássio (K) disponíveis; os teores trocáveis de cálcio (Ca), magnésio (Mg) e alumínio (Al), este associado à toxidez em solos ácidos; a capacidade de troca de cátions (CTC), que expressa a capacidade do solo de reter cátions; a saturação por bases (V\%); o teor de matéria orgânica (MO), relacionado ao suprimento de nitrogênio; e o teor de argila, utilizado nas recomendações de fertilização \citep{Donagema2011, ManualCalagem2016}.
 
-Os valores, isoladamente, não dizem nada: a interpretação os compara a faixas de referência
-que dependem do tipo de solo e da cultura \citep{EmbrapaDoc206}. No Manual RS/SC, os teores de
-P e K são enquadrados em cinco classes de disponibilidade --- muito baixo, baixo, médio, alto
-e muito alto ---, e cada classe corresponde a uma faixa de rendimento relativo da cultura; o
-limite superior da classe médio é o teor crítico, acima do qual se obtém rendimento próximo
-ao máximo econômico \citep{ManualCalagem2016}. As faixas não são universais: a interpretação
-do fósforo depende da classe de teor de argila do solo, e a do potássio, da CTC a pH 7,0. Um
-mesmo teor de P pode, assim, ser baixo em um solo argiloso e alto em um arenoso.
+Os resultados devem ser interpretados em conjunto, considerando faixas de referência que variam conforme as características do solo e as exigências da cultura \citep{EmbrapaDoc206}. No Manual RS/SC, os teores de P e K são classificados em cinco níveis de disponibilidade: muito baixo, baixo, médio, alto e muito alto. Cada classe corresponde a uma faixa de rendimento relativo, sendo o limite superior da classe média denominado teor crítico, a partir do qual se espera rendimento próximo ao máximo econômico \citep{ManualCalagem2016}. A classificação do P considera o teor de argila, enquanto a do K considera a CTC a pH 7,0. Assim, um mesmo teor de P pode representar baixa disponibilidade em solos argilosos e alta disponibilidade em solos arenosos.
 
-\subsection{Calagem e adubação no RS e em SC}\label{sec:rev_manual}
+\subsection{Calagem e adubação}\label{sec:rev_manual}
 
-O Manual de Calagem e Adubação para os estados do Rio Grande do Sul e de Santa Catarina
-\citep{ManualCalagem2016} é a referência técnica para correção e fertilização do solo na
-região. A necessidade de calcário é estimada preferencialmente pelo \textbf{índice SMP}, que
-indica a dose de calcário com PRNT 100\% necessária para elevar o pH da camada de 0 a 20~cm a
-5,5, 6,0 ou 6,5; o método da saturação por bases é previsto como alternativa. Dois pontos
-tornam essa recomendação menos direta do que uma consulta a tabela. Primeiro, o pH que dispara
-a calagem e o pH alvo da dose não são dados pelo pH de referência da cultura, e frequentemente
-divergem dele: são definidos por grupo de culturas e por sistema de manejo --- grãos em sistema convencional, por exemplo, só recebem
-calcário quando o pH é inferior a 5,5, com dose para pH 6,0. Segundo, a dose é ajustada ao
-contexto: em plantio direto consolidado aplica-se um quarto da dose, em superfície e limitada
-a 5~t/ha; solos de baixo poder tampão usam equações com MO e Al em lugar da tabela; e a dose
-é corrigida pelo PRNT do corretivo efetivamente disponível \citep{ManualCalagem2016}.
+O Manual de Calagem e Adubação para RS/SC \citep{ManualCalagem2016} constitui a principal referência técnica para as recomendações de correção e fertilização do solo na região. A necessidade de calagem é estimada preferencialmente pelo índice SMP, que permite determinar a dose de calcário com Poder Relativo de Neutralização Total (PRNT) de 100\% necessária para elevar o pH da camada de 0 a 20~cm aos valores de referência de 5,5, 6,0 ou 6,5. O método da saturação por bases também é previsto como alternativa.
 
-A adubação fosfatada e potássica é dimensionada pela classe de disponibilidade e, para várias
-culturas, pela expectativa de rendimento; a nitrogenada, pelo teor de MO e pela cultura
-antecedente, e é dispensada nas leguminosas, que fixam nitrogênio biologicamente. O Manual
-publica tabelas próprias para cada cultura ou grupo, com estruturas distintas: grãos separam
-adubação de correção e de manutenção, frutíferas distinguem pré-plantio, crescimento e
-produção, e a erva-mate e o tabaco exigem variáveis específicas de manejo e de tipo
-\citep{ManualCalagem2016}.
+A recomendação considera o grupo de culturas e o sistema de manejo, que definem tanto o pH de referência para a calagem quanto o valor utilizado no cálculo da dose. Em grãos sob sistema convencional, por exemplo, a calagem é recomendada quando o pH é inferior a 5,5, com dose calculada para atingir pH 6,0. A dose também depende das condições de manejo e das características do solo. Em plantio direto consolidado, aplica-se um quarto da dose calculada, respeitando o limite de 5~t/ha. Para solos com baixo poder tampão, são utilizadas equações que consideram os teores de Matéria Orgânica (MO) e Alumínio Trocável (Al), em substituição à tabela do índice SMP. Por fim, a dose é ajustada ao PRNT do corretivo disponível \citep{ManualCalagem2016}.
+
+A adubação fosfatada e potássica é dimensionada conforme a classe de disponibilidade dos nutrientes e, para diversas culturas, a expectativa de rendimento. A recomendação de nitrogênio considera o teor de MO e a cultura antecedente, podendo ser dispensada em leguminosas que atendem à demanda por meio da fixação biológica. O Manual apresenta tabelas específicas para cada cultura ou grupo, com estruturas distintas: as culturas de grãos diferenciam as adubações de correção e manutenção; as frutíferas contemplam as fases de pré-plantio, crescimento e produção; e culturas como erva-mate e tabaco exigem variáveis específicas de manejo e de tipo \citep{ManualCalagem2016}.
 
 \subsection{Aptidão das terras e o recorte edáfico}\label{sec:rev_aptidao}
 
-O Sistema de Avaliação da Aptidão Agrícola das Terras \citep{RamalhoFilhoBeek1995} classifica
-as terras pelo grau de limitação --- nulo, ligeiro, moderado, forte e muito forte --- que cada
-fator impõe, considerando deficiência de fertilidade, deficiência hídrica, excesso de água,
-suscetibilidade à erosão e impedimentos à mecanização. A classe resulta do fator mais
-limitante, avaliado nas condições atuais e após a aplicação de práticas de melhoria
-\citep{Hofig2015}. É o sistema empregado no mapeamento nacional \citep{EmbrapaAptidao2025}.
-Sua escala, porém, é regional: \cite{Hofig2015} observam que ele não indica práticas de manejo
-e requer adaptações para o planejamento de propriedades individuais.
+O Sistema de Avaliação da Aptidão Agrícola das Terras \citep{RamalhoFilhoBeek1995} classifica as terras conforme o grau de limitação que diferentes fatores impõem ao uso agrícola. São considerados aspectos como deficiência de fertilidade, deficiência hídrica, excesso de água, suscetibilidade à erosão e impedimentos à mecanização. As limitações são classificadas em cinco graus: nulo, ligeiro, moderado, forte e muito forte. A avaliação considera as condições atuais das terras e as possibilidades de melhoria mediante práticas de manejo \citep{Hofig2015}. Esse sistema também fundamenta o mapeamento nacional da aptidão agrícola \citep{EmbrapaAptidao2025}.
 
-Uma alternativa é restringir a avaliação aos atributos que a própria análise de solo informa,
-cruzados com as exigências da cultura, sem relevo e sem clima. Neste trabalho, essa estimativa
-é chamada de \textbf{aptidão edáfica}, para que não seja confundida com a aptidão agrícola das
-terras: ela herda a arquitetura de graus de limitação e de fator mais limitante, mas não
-reproduz o sistema oficial nem equivale a ele.
+Uma alternativa é restringir a avaliação aos atributos informados pela análise de solo, relacionando-os às exigências da cultura, sem considerar variáveis de relevo e clima. Neste trabalho, essa estimativa é denominada \textbf{aptidão edáfica}, para distingui-la da aptidão agrícola das terras. Ela adota a estrutura de graus de limitação e do fator mais limitante, mas não reproduz o sistema oficial nem equivale a ele.
 
 \subsection{Sistemas especialistas baseados em regras}\label{sec:rev_se}
 
-Sistemas especialistas reproduzem o raciocínio de um especialista humano em um domínio
-restrito \citep{Mendes1997}. São compostos por uma \textbf{base de conhecimento}, que
-armazena fatos e regras do domínio; um \textbf{motor de inferência}, que aplica as regras aos
-dados de entrada para derivar conclusões; e uma \textbf{interface} com o usuário. Na forma mais
-difundida, o conhecimento é representado por regras SE-ENTÃO, e o motor percorre a base para
-identificar as condições satisfeitas pelos dados \citep{Lanzer2009}. A representação explícita
-das regras é o que permite ao sistema \emph{explicar} uma conclusão --- característica central
-em domínios nos quais a recomendação precisa ser justificada a terceiros.
+Sistemas especialistas reproduzem o raciocínio de especialistas humanos em domínios específicos \citep{Mendes1997}. São compostos por uma \textbf{base de conhecimento}, que armazena fatos e regras do domínio; um \textbf{motor de inferência}, responsável por aplicar as regras aos dados de entrada e derivar conclusões; e uma \textbf{interface} de interação com o usuário. Uma das formas mais difundidas de representação do conhecimento utiliza regras SE-ENTÃO, nas quais as condições estabelecidas são verificadas a partir dos dados fornecidos ao sistema \citep{Lanzer2009}. A explicitação dessas regras permite rastrear e justificar as conclusões produzidas, característica importante em domínios nos quais as recomendações precisam ser tecnicamente fundamentadas.
 
-Na agricultura, \cite{Lanzer2009} aplicou representação hierárquica do conhecimento à
-classificação do uso e manejo das terras e observou que, quando os estados do domínio já estão
-definidos em sistemas de classificação publicados --- como as tabelas do Manual ---, a
-construção da base é facilitada. \cite{Shahzadi2016}, em outro domínio, alimentaram regras
-especialistas com dados de sensores para recomendar o manejo de pragas e doenças, evidenciando a
-aplicabilidade da abordagem ao suporte à decisão agronômica.
+Na agricultura, \cite{Lanzer2009} aplicou a representação hierárquica do conhecimento à classificação do uso e manejo das terras, destacando que sistemas de classificação previamente estabelecidos facilitam a construção da base de conhecimento. Mais recentemente, \cite{Hafizal2023} demonstraram a aplicação de sistemas especialistas baseados em regras ao diagnóstico de deficiência de potássio em plantas de cacau e à recomendação de fertilização. Esses trabalhos evidenciam a aplicabilidade da abordagem ao apoio à decisão agronômica.
 
 \subsection{Trabalhos relacionados}\label{sec:rev_relacionados}
 
-O \textbf{FertFácil} é um sistema on-line e gratuito de recomendação de calagem e adubação,
-lançado em 2015 \citep{MaisSoja2026} e descrito originalmente para os principais cultivos do RS,
-SC, MS e Paraguai, com base na edição de 2004 do Manual \citep{Tiecher2016}. Hoje segue os manuais
-RS/SC (2016) e PR (2019) e é adotado pela Emater/RS \citep{FertFacil2026}. O \textbf{AdubaTec} \citep{AdubaTec2021}, da Embrapa Mandioca e Fruticultura e da
-UFRB, recomenda calagem e adubação para mandioca e fruteiras tropicais a partir das recomendações
-publicadas pela própria Embrapa, com arquitetura parametrizável que permite incluir novas culturas
-sem alterar o código. O \textbf{Sistema de Avaliação da Aptidão
-Agrícola das Terras} \citep{RamalhoFilhoBeek1995, EmbrapaAptidao2025} classifica o potencial
-das terras em escala regional. A \autoref{tab:relacionados} sintetiza o posicionamento: os
-sistemas existentes tratam separadamente a recomendação de manejo e a avaliação de aptidão, e
-nenhum integra as duas a partir de uma análise individual de solo sob os critérios do RS e SC.
+O \textbf{FertFácil} é um sistema on-line e gratuito de recomendação de calagem e adubação, lançado em 2015 \citep{MaisSoja2026} e originalmente descrito para os principais cultivos do RS, SC, Mato Grosso do Sul e Paraguai, com base na edição de 2004 do Manual \citep{Tiecher2016}. Atualmente, contempla os manuais do RS/SC (2016) e do Paraná (2019), sendo também utilizado pela Emater/RS \citep{FertFacil2026}. O \textbf{AdubaTec} \citep{AdubaTec2021}, desenvolvido pela Embrapa Mandioca e Fruticultura em parceria com a Universidade Federal do Recôncavo da Bahia, realiza recomendações de calagem e adubação para mandioca e fruteiras tropicais, com base nas publicações técnicas da Embrapa. Sua arquitetura parametrizável permite incorporar novas culturas sem alterações no código-fonte.
+
+O \textbf{AgroFert}, apresentado por \cite{Priebe2018}, utiliza regras implementadas em SQL para interpretar análises de solo e recomendar corretivos e fertilizantes. A ferramenta contempla diferentes regiões brasileiras e 13 culturas de grãos, com base nos respectivos manuais de recomendação. Já o \textbf{Sistema de Avaliação da Aptidão Agrícola das Terras} \citep{RamalhoFilhoBeek1995, EmbrapaAptidao2025} classifica o potencial produtivo das terras em escala regional, não sendo direcionado à recomendação de corretivos e fertilizantes para áreas individuais.
+
+A \autoref{tab:relacionados} sintetiza o posicionamento do SIRAS em relação às ferramentas identificadas. Observa-se que as soluções existentes contemplam a recomendação de manejo da fertilidade ou a avaliação da aptidão agrícola, mas não integram essas funcionalidades em uma mesma ferramenta, considerando os resultados de uma análise individual de solo e os critérios do Manual RS/SC.
 
 \begin{table}[htb]
 \centering
@@ -105,9 +46,10 @@ nenhum integra as duas a partir de uma análise individual de solo sob os crité
 \toprule
  & \textbf{Critérios} & \textbf{Escala} & \textbf{Calagem e adubação} & \textbf{Aptidão} \\
 \midrule
-FertFácil  & RS/SC e PR & área & sim & não \\
-AdubaTec   & Embrapa & área  & sim & não \\
-SAAAT      & nacional & regional & não & sim \\
+FertFácil & RS/SC e PR & área & sim & não \\
+AdubaTec & Embrapa & área & sim & não \\
+AgroFert & diferentes regiões & área & sim & não \\
+SAAAT & nacional & regional & não & sim \\
 \textbf{SIRAS} & \textbf{RS/SC} & \textbf{área} & \textbf{sim} & \textbf{sim (edáfica)} \\
 \bottomrule
 \end{tabularx}
